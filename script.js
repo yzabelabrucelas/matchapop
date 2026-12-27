@@ -282,29 +282,14 @@ $("picker").onchange = (e) => {
   booth = null;
   render();
 };
-const loginModal = () => bootstrap.Modal.getOrCreateInstance($("login"));
 $("orgBtn").onclick = () => {
-  if (!auth)
-    return alert(
-      "Organizer login is not set up yet. Add your Firebase settings in index.html.",
-    );
-  if (auth.currentUser) auth.signOut();
-  else loginModal().show();
-};
-$("loginForm").onsubmit = (ev) => {
-  ev.preventDefault();
-  $("loginError").textContent = "";
+  if (!auth) return alert("Organizer login is not set up yet.");
+  if (auth.currentUser) return auth.signOut();
+  const google = new firebase.auth.GoogleAuthProvider();
+  google.setCustomParameters({ prompt: "select_account" });
   auth
-    .signInWithEmailAndPassword($("email").value, $("password").value)
-    .then(() => {
-      ev.target.reset();
-      loginModal().hide();
-    })
-    .catch(
-      () =>
-        ($("loginError").textContent =
-          "Sign-in failed. Check your email and password."),
-    );
+    .signInWithPopup(google)
+    .catch((err) => alert("Sign-in failed: " + err.message));
 };
 document.addEventListener("click", (ev) => {
   const b = ev.target.closest("[data-act],[data-tab],[data-booth],[data-pin]");
