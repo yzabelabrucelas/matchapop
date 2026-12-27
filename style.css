@@ -121,3 +121,53 @@ iframe {
 .organizer .org {
   display: inline-block;
 }
+
+/* Phones and small tablets */
+img {
+  max-width: 100%;
+}
+.box,
+h1,
+h2,
+h3 {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 767px) {
+  .navbar .container > div {
+    width: 100%;
+  }
+  #picker {
+    width: 100% !important;
+  }
+  .navbar .btn {
+    flex: 1;
+    min-height: 44px;
+  }
+  .nav-fill .nav-item {
+    flex: 0 0 50%;
+  }
+  .nav-pills .nav-link {
+    width: 100%;
+    height: 100%;
+    font-size: 0.85rem;
+  }
+  .hero h1 {
+    font-size: 2rem;
+  }
+  .box {
+    padding: 1rem;
+  }
+  .hero.p-4 {
+    padding: 1rem !important;
+  }
+  iframe {
+    min-height: 260px;
+  }
+  .pin {
+    font-size: 0.6rem;
+    padding: 1px 5px;
+    max-width: 30%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
