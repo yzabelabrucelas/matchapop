@@ -1,0 +1,123 @@
+:root {
+  --green: #4a6b4d;
+  --pink: #d9899c;
+  --soft: #f0f5f0;
+  --blush: #fcebef;
+  --line: #e8e8e2;
+}
+body {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  background: #faf9f5;
+  color: #283028;
+}
+h1,
+h2,
+h3,
+.serif,
+.navbar-brand {
+  font-family: "Playfair Display", serif;
+  font-weight: 700;
+}
+.box {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 1.25rem;
+  box-shadow: 0 2px 8px #0000000a;
+  height: 100%;
+}
+.hero {
+  background: linear-gradient(
+    120deg,
+    var(--blush),
+    #fff 30%,
+    #fff 70%,
+    var(--soft)
+  );
+}
+.btn-green,
+.nav-pills .nav-link.active {
+  background: var(--green);
+  color: #fff;
+}
+.btn-green:hover {
+  background: #38543b;
+  color: #fff;
+}
+.nav-pills .nav-link {
+  color: #555;
+  font-weight: 600;
+}
+.ico {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: var(--soft);
+  color: var(--green);
+  flex: none;
+}
+.ico.pink {
+  background: var(--blush);
+  color: var(--pink);
+}
+.booths {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+.booth {
+  min-height: 80px;
+  padding: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  border: 2px dashed #ccc;
+  border-radius: 12px;
+  background: #fff;
+}
+.booth.taken {
+  border: 2px solid var(--green);
+  background: var(--soft);
+}
+@media (max-width: 575px) {
+  .booths {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+.pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  background: #fff;
+  border: 2px solid var(--green);
+  border-radius: 20px;
+  padding: 2px 8px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.pin.sel {
+  background: var(--green);
+  color: #fff;
+}
+.organizer div.org {
+  display: block;
+}
+.booth.sel {
+  background: var(--green);
+  color: #fff;
+}
+iframe {
+  width: 100%;
+  height: 100%;
+  min-height: 340px;
+  border: 0;
+  border-radius: 12px;
+}
+.org {
+  display: none;
+}
+.organizer .org {
+  display: inline-block;
+}
