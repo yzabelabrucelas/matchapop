@@ -4,23 +4,25 @@
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <title>Matcha Pop-Up Hub</title>
+        <title>Where's the Matcha?</title>
         <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet" />
         <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css"
             rel="stylesheet" />
-        <link
+        <!-- <link
             href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap"
-            rel="stylesheet" />
+            rel="stylesheet" /> -->
         <link href="style.css" rel="stylesheet" />
     </head>
 
     <body>
         <nav class="navbar bg-white border-bottom">
             <div class="container gap-2">
-                <span class="navbar-brand"><i class="bi bi-leaf-fill text-success"></i> Matcha Pop-Up Hub</span>
+                <span class="navbar-brand"><i class="bi bi-leaf-fill text-green"></i> Where's the Matcha? <small
+                        class="d-block text-muted fs-6 fw-normal"
+                        style="font-family: 'Plus Jakarta Sans', sans-serif">Find your next matcha pop-up</small></span>
                 <div class="d-flex gap-2 flex-wrap align-items-center">
                     <select id="picker" class="form-select w-auto" aria-label="Choose event"></select>
-                    <button id="orgBtn" class="btn btn-outline-secondary">
+                    <button id="orgBtn" class="btn btn-green">
                         Organizer Login
                     </button>
                     <button class="btn btn-green org" data-act="add">Add event</button>
