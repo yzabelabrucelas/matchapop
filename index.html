@@ -1,17 +1,17 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 
     <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
         <title>Matcha Pop-Up Hub</title>
-        <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+        <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet" />
         <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css"
-            rel="stylesheet">
+            rel="stylesheet" />
         <link
             href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap"
-            rel="stylesheet">
-        <link href="style.css" rel="stylesheet">
+            rel="stylesheet" />
+        <link href="style.css" rel="stylesheet" />
     </head>
 
     <body>
@@ -20,26 +20,41 @@
                 <span class="navbar-brand"><i class="bi bi-leaf-fill text-success"></i> Matcha Pop-Up Hub</span>
                 <div class="d-flex gap-2 flex-wrap align-items-center">
                     <select id="picker" class="form-select w-auto" aria-label="Choose event"></select>
-                    <button id="orgBtn" class="btn btn-outline-secondary">Organizer Login</button>
+                    <button id="orgBtn" class="btn btn-outline-secondary">
+                        Organizer Login
+                    </button>
                     <button class="btn btn-green org" data-act="add">Add event</button>
                 </div>
             </div>
         </nav>
+        <div class="container mt-3">
+            <div class="nav nav-pills nav-fill bg-white border rounded-4 p-2">
+                <div class="nav-item">
+                    <button class="nav-link active" data-page="events">Events</button>
+                </div>
+                <div class="nav-item">
+                    <button class="nav-link" data-page="all">Matcha Merchants</button>
+                </div>
+            </div>
+        </div>
         <main class="container py-4" id="app"></main>
         <footer class="text-center text-muted small py-4 border-top">
-            Made with <span style="color:var(--pink)">♡</span> by <a href="https://www.instagram.com/marielovesmatcha_/"
-                target="_blank" rel="noopener" class="link-success fw-bold">@marielovesmatcha_</a>
+            Made with <span style="color: var(--pink)">♡</span> by
+            <a href="https://www.instagram.com/marielovesmatcha_/" target="_blank" rel="noopener"
+                class="link-success fw-bold">@marielovesmatcha_</a>
         </footer>
 
         <div class="modal fade" id="modal" tabindex="-1" aria-label="Event details">
             <div class="modal-dialog modal-lg modal-dialog-scrollable">
                 <form class="modal-content" id="form">
                     <div class="modal-header">
-                        <h2 class="h4 m-0">Event details</h2><button type="button" class="btn-close"
-                            data-bs-dismiss="modal" aria-label="Close"></button>
+                        <h2 class="h4 m-0">Event details</h2>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
                     <div class="modal-body row g-3" id="fields"></div>
-                    <div class="modal-footer"><button class="btn btn-green">Save event</button></div>
+                    <div class="modal-footer">
+                        <button class="btn btn-green">Save event</button>
+                    </div>
                 </form>
             </div>
         </div>
@@ -48,23 +63,25 @@
             <div class="modal-dialog modal-dialog-scrollable">
                 <form class="modal-content" id="mform">
                     <div class="modal-header">
-                        <h2 class="h4 m-0">Merchant details</h2><button type="button" class="btn-close"
-                            data-bs-dismiss="modal" aria-label="Close"></button>
+                        <h2 class="h4 m-0">Merchant details</h2>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
                     <div class="modal-body row g-3">
-                        <label class="col-12">Merchant name<input class="form-control" name="name" required></label>
+                        <label class="col-12">Merchant name<input class="form-control" name="name" required /></label>
                         <label class="col-sm-4">Booth number<input class="form-control" name="booth" type="number"
-                                min="1"></label>
+                                min="1" /></label>
                         <label class="col-sm-8">Category<input class="form-control" name="category"
-                                placeholder="Drinks"></label>
+                                placeholder="Drinks" /></label>
                         <label class="col-12">Instagram link<input class="form-control" name="instagram" type="url"
-                                placeholder="https://"></label>
+                                placeholder="https://" /></label>
                         <label class="col-12">Facebook link<input class="form-control" name="facebook" type="url"
-                                placeholder="https://"></label>
+                                placeholder="https://" /></label>
                         <label class="col-12">TikTok or website<input class="form-control" name="other" type="url"
-                                placeholder="https://"></label>
+                                placeholder="https://" /></label>
                     </div>
-                    <div class="modal-footer"><button class="btn btn-green">Save merchant</button></div>
+                    <div class="modal-footer">
+                        <button class="btn btn-green">Save merchant</button>
+                    </div>
                 </form>
             </div>
         </div>

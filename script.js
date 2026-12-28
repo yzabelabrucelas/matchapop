@@ -175,8 +175,50 @@ const tabs = [
   ["menu", "bi-cup-hot", "Full Menu Board"],
 ];
 
+let page = "events";
+// Merge merchants with the same name across all events
+function allMerchants() {
+  const found = new Map();
+  events.forEach((e, i) =>
+    e.merchants.forEach((m) => {
+      const key = m.name.trim().toLowerCase();
+      const x = found.get(key) || {
+        name: m.name,
+        category: "",
+        instagram: "",
+        facebook: "",
+        other: "",
+        joined: new Map(),
+      };
+      ["category", "instagram", "facebook", "other"].forEach(
+        (k) => (x[k] = x[k] || m[k] || ""),
+      );
+      x.joined.set(i, e);
+      found.set(key, x);
+    }),
+  );
+  return [...found.values()].sort((a, b) => a.name.localeCompare(b.name));
+}
+const directory = () =>
+  `<h1 class="h3">Matcha Merchants</h1><input class="form-control mb-3" id="search" placeholder="Search merchant, category or event" aria-label="Search merchants"><div class="row g-3">${
+    allMerchants()
+      .map(
+        (m) =>
+          `<div class="col-md-4 merchant"><div class="box"><h2 class="h5">${esc(m.name)}</h2><span class="badge text-bg-light">${esc(m.category)}</span><div>${links(m)}</div><p class="small fw-bold mt-3 mb-1">Events</p>${[...m.joined].map(([i, e]) => `<button class="btn btn-sm btn-light border text-start w-100 mb-1" data-go="${i}">${esc(e.name)}<small class="d-block text-muted">${date(e.start)} · ${status(e)}</small></button>`).join("")}</div></div>`,
+      )
+      .join("") || "<p>No merchants yet.</p>"
+  }</div>`;
+
 function render() {
+  document
+    .querySelectorAll("[data-page]")
+    .forEach((b) => b.classList.toggle("active", b.dataset.page === page));
+  $("picker").hidden = page === "all";
   const e = events[current];
+  if (page === "all") {
+    $("app").innerHTML = directory();
+    return;
+  }
   $("picker").innerHTML = events
     .map(
       (x, i) =>
@@ -292,7 +334,9 @@ $("orgBtn").onclick = () => {
     .catch((err) => alert("Sign-in failed: " + err.message));
 };
 document.addEventListener("click", (ev) => {
-  const b = ev.target.closest("[data-act],[data-tab],[data-booth],[data-pin]");
+  const b = ev.target.closest(
+    "[data-act],[data-tab],[data-booth],[data-pin],[data-page],[data-go]",
+  );
   if (!b) {
     if (
       ev.target.id === "planImg" &&
@@ -311,6 +355,19 @@ document.addEventListener("click", (ev) => {
       }
     }
     return;
+  }
+  if (b.dataset.page) {
+    page = b.dataset.page;
+    render();
+  }
+  if (b.dataset.go) {
+    current = +b.dataset.go;
+    page = "events";
+    tab = "merchants";
+    pick = "";
+    booth = null;
+    render();
+    scrollTo(0, 0);
   }
   if (b.dataset.pin) {
     sel = events[current].merchants[+b.dataset.pin];
@@ -338,7 +395,11 @@ document.addEventListener("click", (ev) => {
     booth = +n;
     render();
   }
-  if (act === "add") openForm(null);
+  if (act === "add") {
+    page = "events";
+    render();
+    openForm(null);
+  }
   if (act === "madd") openMerchant(-1);
   if (act === "medit") openMerchant(+b.dataset.i);
   if (act === "mdel" && confirm("Delete this merchant?")) {
