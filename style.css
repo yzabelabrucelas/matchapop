@@ -176,3 +176,8 @@ h3 {
   min-width: 36px;
   min-height: 36px;
 }
+
+button.box:hover,
+button.box:focus-visible {
+  border-color: var(--green);
+}
