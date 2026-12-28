@@ -175,7 +175,17 @@ const tabs = [
   ["menu", "bi-cup-hot", "Full Menu Board"],
 ];
 
-let page = "events";
+let page = "events",
+  letter = "";
+const firstLetter = (name) => {
+  const c = name.trim()[0]?.toUpperCase() || "#";
+  return /[A-Z]/.test(c) ? c : "#";
+};
+function letterBar() {
+  const used = new Set(allMerchants().map((m) => firstLetter(m.name)));
+  if (!used.has(letter)) letter = "";
+  return `<div class="d-flex flex-wrap gap-1 mb-3" aria-label="Filter merchants by first letter">${["", ..."ABCDEFGHIJKLMNOPQRSTUVWXYZ", ...(used.has("#") ? ["#"] : [])].map((l) => `<button class="btn btn-sm az ${l === letter ? "btn-green" : "btn-light border"}" data-letter="${l}" ${l && !used.has(l) ? "disabled" : ""}>${l || "All"}</button>`).join("")}</div>`;
+}
 // Merge merchants with the same name across all events
 function allMerchants() {
   const found = new Map();
@@ -200,11 +210,11 @@ function allMerchants() {
   return [...found.values()].sort((a, b) => a.name.localeCompare(b.name));
 }
 const directory = () =>
-  `<h1 class="h3">Matcha Merchants</h1><input class="form-control mb-3" id="search" placeholder="Search merchant, category or event" aria-label="Search merchants"><div class="row g-3">${
+  `<h1 class="h3">Matcha Merchants</h1><input class="form-control mb-3" id="search" placeholder="Search merchant, category or event" aria-label="Search merchants">${letterBar()}<div class="row g-3">${
     allMerchants()
       .map(
         (m) =>
-          `<div class="col-md-4 merchant"><div class="box"><h2 class="h5">${esc(m.name)}</h2><span class="badge text-bg-light">${esc(m.category)}</span><div>${links(m)}</div><p class="small fw-bold mt-3 mb-1">Events</p>${[...m.joined].map(([i, e]) => `<button class="btn btn-sm btn-light border text-start w-100 mb-1" data-go="${i}">${esc(e.name)}<small class="d-block text-muted">${date(e.start)} · ${status(e)}</small></button>`).join("")}</div></div>`,
+          `<div class="col-md-4 merchant" data-first="${firstLetter(m.name)}" ${letter && firstLetter(m.name) !== letter ? "hidden" : ""}><div class="box"><h2 class="h5">${esc(m.name)}</h2><span class="badge text-bg-light">${esc(m.category)}</span><div>${links(m)}</div><p class="small fw-bold mt-3 mb-1">Events</p>${[...m.joined].map(([i, e]) => `<button class="btn btn-sm btn-light border text-start w-100 mb-1" data-go="${i}">${esc(e.name)}<small class="d-block text-muted">${date(e.start)} · ${status(e)}</small></button>`).join("")}</div></div>`,
       )
       .join("") || "<p>No merchants yet.</p>"
   }</div>`;
@@ -335,7 +345,7 @@ $("orgBtn").onclick = () => {
 };
 document.addEventListener("click", (ev) => {
   const b = ev.target.closest(
-    "[data-act],[data-tab],[data-booth],[data-pin],[data-page],[data-go]",
+    "[data-act],[data-tab],[data-booth],[data-pin],[data-page],[data-go],[data-letter]",
   );
   if (!b) {
     if (
@@ -355,6 +365,11 @@ document.addEventListener("click", (ev) => {
       }
     }
     return;
+  }
+  if (b.dataset.letter !== undefined) {
+    letter = b.dataset.letter;
+    $("search").value = "";
+    render();
   }
   if (b.dataset.page) {
     page = b.dataset.page;
@@ -430,7 +445,12 @@ document.addEventListener("input", (ev) => {
   const q = ev.target.value.toLowerCase();
   document
     .querySelectorAll(".merchant")
-    .forEach((c) => (c.hidden = !c.textContent.toLowerCase().includes(q)));
+    .forEach(
+      (c) =>
+        (c.hidden =
+          !c.textContent.toLowerCase().includes(q) ||
+          (page === "all" && letter !== "" && c.dataset.first !== letter)),
+    );
 });
 render();
 if (col) {
